@@ -427,6 +427,9 @@ fn main() {
             if let Ok(tracker) = app_handle.state::<HistoryState>().0.lock() {
                 let _ = tracker.flush();
             }
+            if let Ok(daily) = app_handle.state::<DailyHistoryState>().0.lock() {
+                let _ = daily.flush();
+            }
         }
     });
 }

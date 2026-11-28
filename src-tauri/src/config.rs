@@ -3,19 +3,7 @@ use std::fs;
 use crate::models::AppConfig;
 
 pub fn get_config_path() -> PathBuf {
-    // 1. Check if config.json exists in current working directory
-    let cwd_path = PathBuf::from("config.json");
-    if cwd_path.exists() {
-        return cwd_path;
-    }
-
-    // 2. Check in D:\note-dev\MD_Monitor\config.json
-    let dev_path = PathBuf::from(r"D:\note-dev\MD_Monitor\config.json");
-    if dev_path.exists() {
-        return dev_path;
-    }
-
-    // 3. Check next to current exe
+    // 1. Check next to current exe
     if let Ok(exe_path) = std::env::current_exe() {
         if let Some(dir) = exe_path.parent() {
             let exe_cfg = dir.join("config.json");
@@ -25,14 +13,28 @@ pub fn get_config_path() -> PathBuf {
         }
     }
 
-    // 4. Fallback to D:\note-dev\MD_Monitor\config.json or exe dir
-    if let Ok(exe_path) = std::env::current_exe() {
-        if let Some(dir) = exe_path.parent() {
-            return dir.join("config.json");
+    // 2. Check %LOCALAPPDATA%\md-monitor\config.json
+    if let Ok(local_app_data) = std::env::var("LOCALAPPDATA") {
+        let appdata_cfg = PathBuf::from(local_app_data)
+            .join("md-monitor")
+            .join("config.json");
+        if appdata_cfg.exists() {
+            return appdata_cfg;
         }
     }
 
-    dev_path
+    // 3. If current_exe() directory exists and is not a Cargo build target dir, use exe_dir\config.json
+    if let Ok(exe_path) = std::env::current_exe() {
+        if let Some(dir) = exe_path.parent() {
+            let dir_lower = dir.to_string_lossy().to_lowercase().replace('/', "\\");
+            if !dir_lower.contains("\\target\\debug") && !dir_lower.contains("\\target\\release") {
+                return dir.join("config.json");
+            }
+        }
+    }
+
+    // 4. Fallback to D:\note-dev\MD_Monitor\config.json
+    PathBuf::from(r"D:\note-dev\MD_Monitor\config.json")
 }
 
 pub fn load_config() -> AppConfig {
@@ -95,5 +97,17 @@ pub fn set_autostart_registry(enable: bool) -> Result<(), String> {
     {
         let _ = enable;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_get_config_path_is_always_absolute() {
+        let path = get_config_path();
+        assert!(path.is_absolute(), "Expected absolute config path, got {:?}", path);
+        assert_eq!(path.file_name().and_then(|s| s.to_str()), Some("config.json"));
     }
 }

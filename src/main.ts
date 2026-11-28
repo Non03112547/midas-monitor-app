@@ -35,6 +35,8 @@ interface AppConfig {
   text_color: string;
   outline_color: string;
   has_outline: boolean;
+  outline_width: number;
+  show_clock: boolean;
   show_cpu: boolean;
   show_gpu: boolean;
   show_ram: boolean;
@@ -50,6 +52,8 @@ interface AppConfig {
 
 // DOM Elements
 const osdContainer = document.getElementById('osd-container')!;
+const rowClock = document.getElementById('row-clock')!;
+const clockVal = document.getElementById('clock-val')!;
 const rowCpu = document.getElementById('row-cpu')!;
 const rowGpu = document.getElementById('row-gpu')!;
 const rowRam = document.getElementById('row-ram')!;
@@ -82,6 +86,8 @@ let config: AppConfig = {
   text_color: "#ffffff",
   outline_color: "#000000",
   has_outline: true,
+  outline_width: 1,
+  show_clock: true,
   show_cpu: true,
   show_gpu: true,
   show_ram: true,
@@ -109,6 +115,7 @@ function applyOsdStyle() {
   root.style.setProperty('--font-size', `${config.font_size}px`);
   root.style.setProperty('--text-color', config.text_color);
   root.style.setProperty('--outline-color', config.outline_color);
+  root.style.setProperty('--outline-width', `${config.outline_width ?? 1}px`);
   root.style.setProperty('--bg-r', config.bg_r.toString());
   root.style.setProperty('--bg-g', config.bg_g.toString());
   root.style.setProperty('--bg-b', config.bg_b.toString());
@@ -129,6 +136,7 @@ function applyOsdStyle() {
   }
 
   // Visibility of Rows
+  rowClock.style.display = config.show_clock !== false ? 'flex' : 'none';
   rowCpu.style.display = config.show_cpu ? 'flex' : 'none';
   rowGpu.style.display = config.show_gpu ? 'flex' : 'none';
   rowRam.style.display = config.show_ram ? 'flex' : 'none';
@@ -141,6 +149,19 @@ function applyOsdStyle() {
 
   autoFitWindow();
 }
+
+// Clock (independent of telemetry)
+function pad2(n: number): string {
+  return n.toString().padStart(2, '0');
+}
+
+function updateClock() {
+  const now = new Date();
+  clockVal.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
 
 // Telemetry Listener
 listen<TelemetryUpdate>('telemetry-update', (event) => {

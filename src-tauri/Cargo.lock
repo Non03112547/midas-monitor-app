@@ -1920,7 +1920,7 @@ dependencies = [
 
 [[package]]
 name = "md-monitor"
-version = "1.1.2"
+version = "1.2.0"
 dependencies = [
  "libloading 0.8.9",
  "nvml-wrapper",

@@ -218,17 +218,6 @@ body::-webkit-scrollbar-thumb {
   stroke: var(--accent);
 }
 
-.chevron {
-  width: 14px;
-  height: 14px;
-  margin-left: auto;
-  transition: transform 0.2s ease;
-}
-
-.btn-action.open .chevron {
-  transform: rotate(180deg);
-}
-
 .btn-preset {
   flex: 1;
   background: var(--bg-btn);
@@ -370,28 +359,6 @@ select {
   cursor: pointer;
 }
 
-/* Buttons */
-.btn-action {
-  background: #238636;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: background 0.15s ease;
-}
-
-.btn-action:hover {
-  background: #2ea043;
-}
-
 .config-footer {
   display: flex;
   justify-content: space-between;
@@ -435,65 +402,6 @@ select {
 
 .hidden {
   display: none !important;
-}
-
-/* Theme Switcher Styles */
-.theme-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.btn-theme {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--bg-input);
-  border: 1px solid var(--border-input);
-  color: var(--text-main);
-  border-radius: 6px;
-  padding: 8px 10px;
-  font-size: 11px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-theme:hover {
-  background: var(--bg-btn);
-  border-color: var(--accent);
-  transform: translateY(-1px);
-}
-
-.btn-theme.active {
-  background: var(--bg-btn);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
-}
-
-.theme-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.theme-name {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Session History Section */
-.btn-history-toggle {
-  background: var(--bg-btn);
-  color: var(--text-main);
-  border: 1px solid var(--border-input);
-}
-
-.btn-history-toggle:hover {
-  background: var(--border-input);
-  border-color: var(--accent);
 }
 
 .history-box {
@@ -653,4 +561,58 @@ select {
   color: var(--text-muted);
   padding: 14px;
   font-size: 12px;
+}
+
+/* Top Nav Tabs */
+.tab-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 6px;
+  margin: -6px 0 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--bg-btn);
+  color: var(--text-btn);
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  padding: 7px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.tab-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }

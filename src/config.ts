@@ -12,6 +12,8 @@ interface AppConfig {
   text_color: string;
   outline_color: string;
   has_outline: boolean;
+  outline_width?: number;
+  show_clock?: boolean;
   show_cpu: boolean;
   show_gpu: boolean;
   show_ram: boolean;
@@ -33,7 +35,9 @@ const i18n: Record<string, Record<string, string>> = {
     langBtn: "Language: TH",
     themeDark: "ธีมมืด",
     themeLight: "ธีมสว่าง",
-    btnAdjustPos: "ตั้งค่าตำแหน่ง",
+    tabSettings: "ตั้งค่า",
+    tabPosition: "ตำแหน่ง",
+    tabHistory: "ประวัติ",
     radarRes: "จอหลัก: ",
     presetTl: "บนซ้าย",
     presetTr: "บนขวา",
@@ -48,11 +52,12 @@ const i18n: Record<string, Record<string, string>> = {
     lblFontSize: "ขนาดตัวอักษร",
     secLayout: "การจัดวาง",
     lblChkOutline: "เปิดใช้งานขอบข้อความ",
+    lblOutlineWidth: "ขนาดขอบข้อความ",
     lblLayoutDir: "รูปแบบการจัดวาง:",
     layoutVertical: "แนวตั้ง",
     layoutHorizontal: "แนวนอน",
-    secTheme: "พรีเซ็ตสี OSD",
     secMonitors: "การแสดงผลฮาร์ดแวร์",
+    lblChkClock: "แสดงนาฬิกา",
     lblChkCpu: "แสดง CPU",
     lblChkGpu: "แสดง GPU",
     lblChkRam: "แสดง RAM",
@@ -63,7 +68,6 @@ const i18n: Record<string, Record<string, string>> = {
     lblChkPower: "แสดงการใช้ไฟ (Power)",
     secSystem: "ระบบ",
     lblChkAutostart: "เปิดโปรแกรมตอนเปิดเครื่อง",
-    btnToggleHistory: "ประวัติการใช้งานรายวัน (Usage History)",
     histTotalSessions: "จำนวนครั้งที่เปิด",
     histTotalTime: "เวลารวมทั้งหมด",
     histTotalEnergy: "กินไฟสะสมรวม",
@@ -82,7 +86,9 @@ const i18n: Record<string, Record<string, string>> = {
     langBtn: "Language: EN",
     themeDark: "Dark",
     themeLight: "Light",
-    btnAdjustPos: "Adjust Position",
+    tabSettings: "Settings",
+    tabPosition: "Position",
+    tabHistory: "History",
     radarRes: "Primary Screen: ",
     presetTl: "Top-Left",
     presetTr: "Top-Right",
@@ -97,11 +103,12 @@ const i18n: Record<string, Record<string, string>> = {
     lblFontSize: "Font Size",
     secLayout: "Layout & Outline",
     lblChkOutline: "Enable Text Outline",
+    lblOutlineWidth: "Outline Width",
     lblLayoutDir: "Layout Direction:",
     layoutVertical: "Vertical",
     layoutHorizontal: "Horizontal",
-    secTheme: "OSD Color Presets",
     secMonitors: "Display Items",
+    lblChkClock: "Show Clock",
     lblChkCpu: "Show CPU",
     lblChkGpu: "Show GPU",
     lblChkRam: "Show RAM",
@@ -112,7 +119,6 @@ const i18n: Record<string, Record<string, string>> = {
     lblChkPower: "Show Power / Energy",
     secSystem: "System",
     lblChkAutostart: "Run on Startup",
-    btnToggleHistory: "Daily Usage History",
     histTotalSessions: "Total Sessions",
     histTotalTime: "Total Uptime",
     histTotalEnergy: "Total Energy",
@@ -135,9 +141,14 @@ const iconTheme = document.getElementById('icon-theme')!;
 const txtThemeToggle = document.getElementById('txt-theme-toggle')!;
 const btnLangToggle = document.getElementById('btn-lang-toggle')!;
 const txtLangToggle = document.getElementById('txt-lang-toggle')!;
-const btnToggleRadar = document.getElementById('btn-toggle-radar')!;
-const txtToggleRadar = document.getElementById('txt-toggle-radar')!;
-const radarSection = document.getElementById('radar-section')!;
+const tabSettings = document.getElementById('tab-settings')!;
+const txtTabSettings = document.getElementById('txt-tab-settings')!;
+const tabPosition = document.getElementById('tab-position')!;
+const txtTabPosition = document.getElementById('txt-tab-position')!;
+const tabHistory = document.getElementById('tab-history')!;
+const txtTabHistory = document.getElementById('txt-tab-history')!;
+const panelSettings = document.getElementById('panel-settings')!;
+const panelPosition = document.getElementById('panel-position')!;
 const radarRes = document.getElementById('radar-res')!;
 const radarCoords = document.getElementById('radar-coords')!;
 const screenMap = document.getElementById('screen-map')!;
@@ -151,76 +162,6 @@ const presetBl = document.getElementById('preset-bl')!;
 const txtPresetBl = document.getElementById('txt-preset-bl')!;
 const presetBr = document.getElementById('preset-br')!;
 const txtPresetBr = document.getElementById('txt-preset-br')!;
-
-const txtSecTheme = document.getElementById('txt-sec-theme')!;
-const themeButtons = document.querySelectorAll<HTMLButtonElement>('.btn-theme');
-
-interface ThemePreset {
-  text_color: string;
-  outline_color: string;
-  has_outline: boolean;
-  bg_r: number;
-  bg_g: number;
-  bg_b: number;
-  bg_alpha: number;
-}
-
-const THEMES: Record<string, ThemePreset> = {
-  cyber: {
-    text_color: "#00ffcc",
-    outline_color: "#000000",
-    has_outline: true,
-    bg_r: 0,
-    bg_g: 0,
-    bg_b: 0,
-    bg_alpha: 90,
-  },
-  gaming: {
-    text_color: "#ff3344",
-    outline_color: "#200005",
-    has_outline: true,
-    bg_r: 20,
-    bg_g: 0,
-    bg_b: 5,
-    bg_alpha: 110,
-  },
-  amber: {
-    text_color: "#ffb703",
-    outline_color: "#2b1b00",
-    has_outline: true,
-    bg_r: 15,
-    bg_g: 10,
-    bg_b: 0,
-    bg_alpha: 120,
-  },
-  synthwave: {
-    text_color: "#e056fd",
-    outline_color: "#240046",
-    has_outline: true,
-    bg_r: 16,
-    bg_g: 0,
-    bg_b: 43,
-    bg_alpha: 110,
-  },
-  matrix: {
-    text_color: "#00ff66",
-    outline_color: "#002b11",
-    has_outline: true,
-    bg_r: 0,
-    bg_g: 20,
-    bg_b: 5,
-    bg_alpha: 110,
-  },
-  stealth: {
-    text_color: "#f8f9fa",
-    outline_color: "#000000",
-    has_outline: true,
-    bg_r: 0,
-    bg_g: 0,
-    bg_b: 0,
-    bg_alpha: 80,
-  },
-};
 
 const txtSecColors = document.getElementById('txt-sec-colors')!;
 const lblColorBg = document.getElementById('lbl-color-bg')!;
@@ -247,10 +188,15 @@ const sliderFontSize = document.getElementById('slider-font-size') as HTMLInputE
 const txtSecLayout = document.getElementById('txt-sec-layout')!;
 const chkOutline = document.getElementById('chk-outline') as HTMLInputElement;
 const lblChkOutline = document.getElementById('lbl-chk-outline')!;
+const lblOutlineWidth = document.getElementById('lbl-outline-width')!;
+const badgeOutlineWidth = document.getElementById('badge-outline-width')!;
+const sliderOutlineWidth = document.getElementById('slider-outline-width') as HTMLInputElement;
 const lblLayoutDir = document.getElementById('lbl-layout-dir')!;
 const selectLayout = document.getElementById('select-layout') as HTMLSelectElement;
 
 const txtSecMonitors = document.getElementById('txt-sec-monitors')!;
+const chkClock = document.getElementById('chk-clock') as HTMLInputElement;
+const lblChkClock = document.getElementById('lbl-chk-clock')!;
 const chkCpu = document.getElementById('chk-cpu') as HTMLInputElement;
 const lblChkCpu = document.getElementById('lbl-chk-cpu')!;
 const chkGpu = document.getElementById('chk-gpu') as HTMLInputElement;
@@ -272,9 +218,6 @@ const txtSecSystem = document.getElementById('txt-sec-system')!;
 const chkAutostart = document.getElementById('chk-autostart') as HTMLInputElement;
 const lblChkAutostart = document.getElementById('lbl-chk-autostart')!;
 
-const btnToggleHistory = document.getElementById('btn-toggle-history')!;
-const txtToggleHistory = document.getElementById('txt-toggle-history')!;
-
 const btnReset = document.getElementById('btn-reset')!;
 const txtBtnReset = document.getElementById('txt-btn-reset')!;
 const btnDone = document.getElementById('btn-done')!;
@@ -292,6 +235,8 @@ let config: AppConfig = {
   text_color: "#ffffff",
   outline_color: "#000000",
   has_outline: true,
+  outline_width: 1,
+  show_clock: true,
   show_cpu: true,
   show_gpu: true,
   show_ram: true,
@@ -360,13 +305,13 @@ function applyLanguage(lang: string) {
     txtThemeToggle.textContent = isLight ? dict.themeLight : dict.themeDark;
   }
   if (txtLangToggle) txtLangToggle.textContent = dict.langBtn;
-  if (txtToggleRadar) txtToggleRadar.textContent = dict.btnAdjustPos;
+  txtTabSettings.textContent = dict.tabSettings;
+  txtTabPosition.textContent = dict.tabPosition;
+  txtTabHistory.textContent = dict.tabHistory;
   if (txtPresetTl) txtPresetTl.textContent = dict.presetTl;
   if (txtPresetTr) txtPresetTr.textContent = dict.presetTr;
   if (txtPresetBl) txtPresetBl.textContent = dict.presetBl;
   if (txtPresetBr) txtPresetBr.textContent = dict.presetBr;
-
-  if (txtSecTheme) txtSecTheme.textContent = dict.secTheme;
 
   if (txtSecColors) txtSecColors.textContent = dict.secColors;
   lblColorBg.textContent = dict.lblColorBg;
@@ -379,11 +324,13 @@ function applyLanguage(lang: string) {
 
   if (txtSecLayout) txtSecLayout.textContent = dict.secLayout;
   lblChkOutline.textContent = dict.lblChkOutline;
+  lblOutlineWidth.textContent = dict.lblOutlineWidth;
   lblLayoutDir.textContent = dict.lblLayoutDir;
   selectLayout.options[0].textContent = dict.layoutVertical;
   selectLayout.options[1].textContent = dict.layoutHorizontal;
 
   if (txtSecMonitors) txtSecMonitors.textContent = dict.secMonitors;
+  lblChkClock.textContent = dict.lblChkClock;
   lblChkCpu.textContent = dict.lblChkCpu;
   lblChkGpu.textContent = dict.lblChkGpu;
   lblChkRam.textContent = dict.lblChkRam;
@@ -396,64 +343,10 @@ function applyLanguage(lang: string) {
   if (txtSecSystem) txtSecSystem.textContent = dict.secSystem;
   lblChkAutostart.textContent = dict.lblChkAutostart;
 
-  if (txtToggleHistory) txtToggleHistory.textContent = dict.btnToggleHistory;
-
   if (txtBtnReset) txtBtnReset.textContent = dict.btnReset;
   if (txtBtnDone) txtBtnDone.textContent = dict.btnDone;
 
   radarRes.textContent = `${dict.radarRes}${screenWidth} x ${screenHeight}`;
-}
-
-function highlightActiveTheme() {
-  themeButtons.forEach((btn) => {
-    const key = btn.getAttribute('data-theme') || '';
-    const preset = THEMES[key];
-    if (
-      preset &&
-      preset.has_outline === config.has_outline &&
-      preset.text_color.toLowerCase() === config.text_color.toLowerCase() &&
-      preset.outline_color.toLowerCase() === config.outline_color.toLowerCase() &&
-      preset.bg_r === config.bg_r &&
-      preset.bg_g === config.bg_g &&
-      preset.bg_b === config.bg_b &&
-      preset.bg_alpha === config.bg_alpha
-    ) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
-  });
-}
-
-function applyTheme(themeKey: string) {
-  const preset = THEMES[themeKey];
-  if (!preset) return;
-
-  config.text_color = preset.text_color;
-  config.outline_color = preset.outline_color;
-  config.has_outline = preset.has_outline;
-  config.bg_r = preset.bg_r;
-  config.bg_g = preset.bg_g;
-  config.bg_b = preset.bg_b;
-  config.bg_alpha = preset.bg_alpha;
-
-  const bgHex = rgbToHex(config.bg_r, config.bg_g, config.bg_b);
-  colorBg.value = bgHex;
-  hexBg.textContent = bgHex;
-
-  colorText.value = config.text_color;
-  hexText.textContent = config.text_color;
-
-  colorOutline.value = config.outline_color;
-  hexOutline.textContent = config.outline_color;
-
-  chkOutline.checked = config.has_outline;
-
-  sliderOpacity.value = config.bg_alpha.toString();
-  badgeOpacity.textContent = config.bg_alpha.toString();
-
-  highlightActiveTheme();
-  saveCurrentConfig();
 }
 
 function populateForm() {
@@ -474,8 +367,12 @@ function populateForm() {
   badgeFontSize.textContent = `${config.font_size}px`;
 
   chkOutline.checked = config.has_outline;
+  const ow = config.outline_width ?? 1;
+  sliderOutlineWidth.value = ow.toString();
+  badgeOutlineWidth.textContent = `${ow}px`;
   selectLayout.value = config.layout_direction;
 
+  chkClock.checked = config.show_clock !== false;
   chkCpu.checked = config.show_cpu;
   chkGpu.checked = config.show_gpu;
   chkRam.checked = config.show_ram;
@@ -489,7 +386,6 @@ function populateForm() {
 
   applyConfigTheme(config.config_theme || 'dark');
   applyLanguage(config.language);
-  highlightActiveTheme();
   updateRadarDisplay();
 }
 
@@ -644,13 +540,21 @@ presetBr.addEventListener('click', async () => {
   saveCurrentConfig();
 });
 
-// Toggle Radar collapsible box
-btnToggleRadar.addEventListener('click', () => {
-  const isNowHidden = radarSection.classList.toggle('hidden');
-  btnToggleRadar.classList.toggle('open', !isNowHidden);
-  if (!isNowHidden) {
-    updateRadarDisplay();
-  }
+// Top Nav Tabs
+function showTab(tab: 'settings' | 'position') {
+  const isPos = tab === 'position';
+  panelSettings.classList.toggle('hidden', isPos);
+  panelPosition.classList.toggle('hidden', !isPos);
+  tabSettings.classList.toggle('active', !isPos);
+  tabPosition.classList.toggle('active', isPos);
+}
+
+tabSettings.addEventListener('click', () => showTab('settings'));
+
+tabPosition.addEventListener('click', async () => {
+  showTab('position');
+  await updateRadarMetrics();
+  updateRadarDisplay();
 });
 
 // Settings Inputs Listeners
@@ -666,37 +570,24 @@ btnLangToggle.addEventListener('click', () => {
   saveCurrentConfig();
 });
 
-// Theme Buttons Listeners
-themeButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const themeKey = btn.getAttribute('data-theme');
-    if (themeKey) {
-      applyTheme(themeKey);
-    }
-  });
-});
-
 colorBg.addEventListener('input', () => {
   const rgb = hexToRgb(colorBg.value);
   config.bg_r = rgb.r;
   config.bg_g = rgb.g;
   config.bg_b = rgb.b;
   hexBg.textContent = colorBg.value;
-  highlightActiveTheme();
   saveCurrentConfig();
 });
 
 colorText.addEventListener('input', () => {
   config.text_color = colorText.value;
   hexText.textContent = colorText.value;
-  highlightActiveTheme();
   saveCurrentConfig();
 });
 
 colorOutline.addEventListener('input', () => {
   config.outline_color = colorOutline.value;
   hexOutline.textContent = colorOutline.value;
-  highlightActiveTheme();
   saveCurrentConfig();
 });
 
@@ -704,7 +595,6 @@ sliderOpacity.addEventListener('input', () => {
   const val = parseInt(sliderOpacity.value, 10);
   config.bg_alpha = val;
   badgeOpacity.textContent = val.toString();
-  highlightActiveTheme();
   saveCurrentConfig();
 });
 
@@ -717,12 +607,23 @@ sliderFontSize.addEventListener('input', () => {
 
 chkOutline.addEventListener('change', () => {
   config.has_outline = chkOutline.checked;
-  highlightActiveTheme();
+  saveCurrentConfig();
+});
+
+sliderOutlineWidth.addEventListener('input', () => {
+  const val = parseInt(sliderOutlineWidth.value, 10);
+  config.outline_width = val;
+  badgeOutlineWidth.textContent = `${val}px`;
   saveCurrentConfig();
 });
 
 selectLayout.addEventListener('change', () => {
   config.layout_direction = selectLayout.value;
+  saveCurrentConfig(true);
+});
+
+chkClock.addEventListener('change', () => {
+  config.show_clock = chkClock.checked;
   saveCurrentConfig(true);
 });
 
@@ -797,17 +698,17 @@ btnDone.addEventListener('click', async () => {
 });
 
 let isOpeningHistory = false;
-btnToggleHistory.addEventListener('click', async () => {
+tabHistory.addEventListener('click', async () => {
   if (isOpeningHistory) return;
   isOpeningHistory = true;
-  btnToggleHistory.setAttribute('disabled', 'true');
+  tabHistory.setAttribute('disabled', 'true');
   try {
     await invoke('open_history_window');
   } catch (err) {
     console.error('Failed to open history window:', err);
   } finally {
     isOpeningHistory = false;
-    btnToggleHistory.removeAttribute('disabled');
+    tabHistory.removeAttribute('disabled');
   }
 });
 

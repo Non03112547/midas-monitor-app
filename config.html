@@ -28,15 +28,26 @@
         </div>
       </div>
 
-      <!-- Radar Trigger / Mini-Map (Hidden by default) -->
-      <div class="setting-group">
-        <button id="btn-toggle-radar" class="btn-action">
-          <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/></svg>
-          <span id="txt-toggle-radar">ตั้งค่าตำแหน่ง</span>
-          <svg id="icon-radar-chevron" class="ui-icon chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      <!-- Top Nav Tabs -->
+      <nav class="tab-nav">
+        <button type="button" id="tab-settings" class="tab-btn active">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="txt-tab-settings">ตั้งค่า</span>
         </button>
+        <button type="button" id="tab-position" class="tab-btn">
+          <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/></svg>
+          <span id="txt-tab-position">ตำแหน่ง</span>
+        </button>
+        <button type="button" id="tab-history" class="tab-btn">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <span id="txt-tab-history">ประวัติ</span>
+        </button>
+      </nav>
 
-        <div id="radar-section" class="radar-box hidden">
+      <!-- Position Panel -->
+      <div id="panel-position" class="tab-panel hidden">
+        <div class="setting-group">
+        <div id="radar-section" class="radar-box">
           <div class="radar-header">
             <span id="radar-res">จอหลัก: 1920 x 1080</span>
             <span id="radar-coords" class="radar-coords">X: 28, Y: 19</span>
@@ -66,42 +77,11 @@
             </button>
           </div>
         </div>
-      </div>
-
-      <!-- Theme Switcher -->
-      <div class="setting-group">
-        <span id="sec-theme" class="group-title">
-          <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2Z"/></svg>
-          <span id="txt-sec-theme">พรีเซ็ตสี OSD</span>
-        </span>
-        <div class="theme-grid">
-          <button type="button" class="btn-theme" data-theme="cyber">
-            <span class="theme-dot" style="background: #00ffcc; box-shadow: 0 0 6px #00ffcc;"></span>
-            <span class="theme-name" id="thm-cyber">Cyber Cyan</span>
-          </button>
-          <button type="button" class="btn-theme" data-theme="gaming">
-            <span class="theme-dot" style="background: #ff3344; box-shadow: 0 0 6px #ff3344;"></span>
-            <span class="theme-name" id="thm-gaming">Gaming Red</span>
-          </button>
-          <button type="button" class="btn-theme" data-theme="amber">
-            <span class="theme-dot" style="background: #ffb703; box-shadow: 0 0 6px #ffb703;"></span>
-            <span class="theme-name" id="thm-amber">Amber Gold</span>
-          </button>
-          <button type="button" class="btn-theme" data-theme="synthwave">
-            <span class="theme-dot" style="background: #e056fd; box-shadow: 0 0 6px #e056fd;"></span>
-            <span class="theme-name" id="thm-synthwave">Synthwave</span>
-          </button>
-          <button type="button" class="btn-theme" data-theme="matrix">
-            <span class="theme-dot" style="background: #00ff66; box-shadow: 0 0 6px #00ff66;"></span>
-            <span class="theme-name" id="thm-matrix">Matrix Green</span>
-          </button>
-          <button type="button" class="btn-theme" data-theme="stealth">
-            <span class="theme-dot" style="background: #f8f9fa; box-shadow: 0 0 6px #ffffff;"></span>
-            <span class="theme-name" id="thm-stealth">Stealth White</span>
-          </button>
         </div>
       </div>
 
+      <!-- Settings Panel -->
+      <div id="panel-settings" class="tab-panel">
       <!-- Colors -->
       <div class="setting-group">
         <span id="sec-colors" class="group-title">
@@ -163,6 +143,13 @@
           <input type="checkbox" id="chk-outline" />
           <span id="lbl-chk-outline">เปิดใช้งานขอบข้อความ</span>
         </label>
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span id="lbl-outline-width">ขนาดขอบข้อความ</span>
+            <span id="badge-outline-width" class="badge">1px</span>
+          </div>
+          <input type="range" id="slider-outline-width" min="1" max="5" step="1" value="1" />
+        </div>
         <div class="setting-row">
           <label id="lbl-layout-dir" for="select-layout">รูปแบบการจัดวาง:</label>
           <select id="select-layout">
@@ -179,6 +166,10 @@
           <span id="txt-sec-monitors">การแสดงผลฮาร์ดแวร์</span>
         </span>
         <div class="checkbox-grid">
+          <label class="checkbox-label">
+            <input type="checkbox" id="chk-clock" />
+            <span id="lbl-chk-clock">แสดงนาฬิกา</span>
+          </label>
           <label class="checkbox-label">
             <input type="checkbox" id="chk-cpu" />
             <span id="lbl-chk-cpu">แสดง CPU</span>
@@ -226,15 +217,6 @@
         </label>
       </div>
 
-      <!-- Usage History (Opens Separate Window) -->
-      <div class="setting-group">
-        <button type="button" id="btn-toggle-history" class="btn-action btn-history-toggle">
-          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
-          <span id="txt-toggle-history">ประวัติการใช้งานรายวัน (Usage History)</span>
-          <svg class="ui-icon chevron" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </button>
-      </div>
-
       <!-- Footer -->
       <div class="config-footer">
         <button id="btn-reset" class="btn-reset">
@@ -245,6 +227,7 @@
           <svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
           <span id="txt-btn-done">เสร็จสิ้น</span>
         </button>
+      </div>
       </div>
     </div>
 
