@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
+import { checkAndPromptForUpdate } from './updater';
 
 interface AppConfig {
   pos_x: number;
@@ -725,6 +726,11 @@ async function init() {
 
   await updateRadarMetrics();
   populateForm();
+
+  // Auto-check for updates 5 seconds after startup (prompt shows over this config window, never the OSD)
+  setTimeout(() => {
+    void checkAndPromptForUpdate({ isStartup: true });
+  }, 5000);
 }
 
 init();

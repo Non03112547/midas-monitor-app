@@ -1,4 +1,5 @@
 import { check } from '@tauri-apps/plugin-updater';
+import { invoke } from '@tauri-apps/api/core';
 
 let isCheckingUpdate = false;
 let hasCheckedStartup = false;
@@ -41,7 +42,8 @@ export async function checkAndPromptForUpdate(
       `พบ MD Monitor เวอร์ชันใหม่ v${update.version} (เวอร์ชันปัจจุบัน v${update.currentVersion})` +
       `${notesSection}\n\nต้องการดาวน์โหลดและติดตั้งอัปเดตเลยหรือไม่?`;
 
-    // Use native browser/WebView2 confirm dialog because the OSD main window uses set_ignore_cursor(true).
+    // Bring the config window forward so the WebView2 confirm dialog renders there, never over the OSD.
+    await invoke('show_config_window').catch(() => {});
     const confirmed = window.confirm(confirmMessage);
 
     if (!confirmed) {

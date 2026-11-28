@@ -1,6 +1,5 @@
 import { listen } from '@tauri-apps/api/event';
 import { invoke } from '@tauri-apps/api/core';
-import { checkAndPromptForUpdate } from './updater';
 
 interface DiskTelemetry {
   name: string;
@@ -167,7 +166,7 @@ setInterval(updateClock, 1000);
 listen<TelemetryUpdate>('telemetry-update', (event) => {
   const data = event.payload;
   const cpuTempStr = data.cpu_temp > 0 ? `${data.cpu_temp.toFixed(1)}°C` : 'N/A';
-  cpuVal.textContent = `${data.cpu_usage.toFixed(1)}% | Temp: ${cpuTempStr}`;
+  cpuVal.textContent = `${data.cpu_usage.toFixed(1)}% | ${cpuTempStr}`;
   ramVal.textContent = `${data.ram_usage.toFixed(1)}%`;
   gpuVal.textContent = `${data.gpu_usage.toFixed(1)}%`;
   gpuTemp.textContent = data.gpu_temp > 0 ? `${data.gpu_temp.toFixed(1)}°C` : 'N/A';
@@ -205,11 +204,6 @@ async function init() {
 
   applyOsdStyle();
   await invoke('set_ignore_cursor', { ignore: true }).catch(() => {});
-
-  // Auto-check for updates 5 seconds after startup (non-blocking, asks user confirmation)
-  setTimeout(() => {
-    void checkAndPromptForUpdate({ isStartup: true });
-  }, 5000);
 }
 
 init();

@@ -191,6 +191,16 @@ fn close_config_window(app: tauri::AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+#[tauri::command]
+fn show_config_window(app: tauri::AppHandle) -> Result<(), String> {
+    if let Some(win) = app.get_webview_window("config") {
+        win.show().map_err(|e| e.to_string())?;
+        win.unminimize().map_err(|e| e.to_string())?;
+        win.set_focus().map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
 fn ensure_single_instance_or_exit() -> std::net::TcpListener {
     match std::net::TcpListener::bind("127.0.0.1:45678") {
         Ok(listener) => {
@@ -413,6 +423,7 @@ fn main() {
             set_window_size,
             set_autostart,
             close_config_window,
+            show_config_window,
             get_session_history,
             clear_session_history,
             get_daily_history,
